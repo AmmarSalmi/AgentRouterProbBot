@@ -67,7 +67,7 @@ TELEGRAM_HELP = (
     "📡 Status (/status) · ✅ available, ❌ unavailable, ❔ unknown\n"
     "⚡ Probe Now (/probe_now) · Test every listed model\n"
     "💰 Balance (/balance) · Wallet, total spend, requests, and group\n"
-    "🔑 API Keys (/api_keys) · Quota bars [spent/left]. Pick a key for 24h/7d usage, "
+    "🔑 API Keys (/api_keys) · Quota bars with spent and left amounts. Pick a key for 24h/7d usage, "
     "spending and quota alerts, expiry reminders, and troubleshooting.\n"
     "🔔 Credit Alerts (/credit_alerts) · One-time spending and low-balance alerts\n"
     "📊 Weekly Digest (/weekly_digest) · Compare the last two completed UTC weeks. "

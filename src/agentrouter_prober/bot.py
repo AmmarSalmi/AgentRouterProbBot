@@ -461,8 +461,7 @@ class TelegramCommands:
         summaries = "\n\n".join(key_summary(key, display, now) for key in entries)
         page_number = f" · {self._key_page + 1}/{pages}" if pages > 1 else ""
         await self._reply(
-            f"🔑 API Keys{page_number}\n💰 Shared balance · {balance}\n"
-            f"Bars show % spent · [spent/left]\n\n{summaries}",
+            f"🔑 API Keys{page_number}\n💰 Shared balance · {balance}\n\n{summaries}",
             reply_markup=telegram_keyboard(*labels),
         )
 

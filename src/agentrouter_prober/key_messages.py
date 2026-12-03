@@ -60,28 +60,31 @@ def _key_status_line(key: ApiKey, now: int) -> str:
     return f"✅ {label}" if status == "Active" else f"❌ {label} · {status}"
 
 
-def _key_quota_bar(key: ApiKey, display: QuotaDisplay) -> str:
+def _key_quota_progress(key: ApiKey, display: QuotaDisplay) -> str:
     used = format_quota_amount(key.used_quota, display)
     remaining = key.remaining_quota
     if remaining is None:
-        return f"[{used}/∞] · Unlimited"
+        return f"Unlimited · Spent {used}"
     total = key.used_quota + max(0, remaining)
-    filled = (QUOTA_BAR_WIDTH * key.used_quota + total // 2) // total if total else 0
+    percent_spent = (100 * key.used_quota + total // 2) // total if total else 0
+    filled = (QUOTA_BAR_WIDTH * percent_spent + 50) // 100
     if remaining > 0:
         # Keep one segment empty while the key still has quota.
         filled = min(QUOTA_BAR_WIDTH - 1, filled)
     bar = "█" * filled + "░" * (QUOTA_BAR_WIDTH - filled)
-    return f"{bar} [{used}/{key_quota(key, display)}]"
+    return (
+        f"{bar} {percent_spent}% spent\n"
+        f"Spent {used} · Left {key_quota(key, display)}"
+    )
 
 
 def key_summary(key: ApiKey, display: QuotaDisplay, now: int) -> str:
-    return f"{_key_status_line(key, now)}\n{_key_quota_bar(key, display)}"
+    return f"{_key_status_line(key, now)}\n{_key_quota_progress(key, display)}"
 
 
 def key_details(key: ApiKey, display: QuotaDisplay, now: int) -> str:
     return "\n".join((
         key_summary(key, display, now),
-        "[spent/left]",
         "",
         f"Last use · {_date_label(key.last_used_at, 'Never recorded')}",
         f"Expires · {_date_label(key.expires_at, 'Never')}",

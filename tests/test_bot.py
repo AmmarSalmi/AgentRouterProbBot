@@ -400,10 +400,12 @@ def test_api_key_menu_history_alerts_and_troubleshooting_are_private(state_direc
         await commands.handle_update(message("🔑 API Keys"))
         text, keyboard = telegram.sent[-1]
         assert text == (
-            "🔑 API Keys\n💰 Shared balance · $12.50\nBars show % spent · [spent/left]\n\n"
-            "❌ Coding (#4) · Out of quota\n██████████ [$5.00/$0.00]\n\n"
-            "✅ Coding (#9)\n[$16.00/∞] · Unlimited\n\n"
-            "❌ Other (#15) · Disabled\n██████░░░░ [$6.00/$4.00]"
+            "🔑 API Keys\n💰 Shared balance · $12.50\n\n"
+            "❌ Coding (#4) · Out of quota\n██████████ 100% spent\n"
+            "Spent $5.00 · Left $0.00\n\n"
+            "✅ Coding (#9)\nUnlimited · Spent $16.00\n\n"
+            "❌ Other (#15) · Disabled\n██████░░░░ 60% spent\n"
+            "Spent $6.00 · Left $4.00"
         )
         first_label = keyboard["keyboard"][0][0]["text"]
         assert first_label == "🔑 Coding (#4)"
@@ -437,11 +439,18 @@ def test_api_key_menu_history_alerts_and_troubleshooting_are_private(state_direc
 def test_quota_bar_reserves_a_segment_until_quota_runs_out():
     display = (500_000.0, False)
     key = ApiKey(1, "Coding", 1, 10_000, 0)
-    assert key_summary(key, display, 0) == "✅ Coding (#1)\n░░░░░░░░░░ [0 quota/10,000 quota]"
+    assert key_summary(key, display, 0) == (
+        "✅ Coding (#1)\n░░░░░░░░░░ 0% spent\nSpent 0 quota · Left 10,000 quota"
+    )
     near_limit = replace(key, remaining_quota=1, used_quota=9_999)
-    assert key_summary(near_limit, display, 0) == "✅ Coding (#1)\n█████████░ [9,999 quota/1 quota]"
+    assert key_summary(near_limit, display, 0) == (
+        "✅ Coding (#1)\n█████████░ 100% spent\nSpent 9,999 quota · Left 1 quota"
+    )
     empty_limit = replace(key, remaining_quota=0)
-    assert key_summary(empty_limit, display, 0) == "❌ Coding (#1) · Out of quota\n░░░░░░░░░░ [0 quota/0 quota]"
+    assert key_summary(empty_limit, display, 0) == (
+        "❌ Coding (#1) · Out of quota\n░░░░░░░░░░ 0% spent\n"
+        "Spent 0 quota · Left 0 quota"
+    )
 
 
 def test_api_key_page_buttons_and_truncated_names_round_trip(state_directory):

@@ -207,8 +207,9 @@ full key. Unlimited keys have no per-key balance to monitor.
 ## API key monitoring
 
 **API Keys** shows shared balance and each key's quota, lifetime spend, and
-status. The bar shows the share spent, followed by `[spent/left]`. Unlimited
-keys display `∞`. Select a key to see its details.
+status. Each bar names the percentage spent and is followed by explicit
+**Spent** and **Left** amounts. Unlimited keys omit the bar and show their
+lifetime spend. Select a key to see its details.
 
 - **Last 24 Hours** and **Last 7 Days** show logged requests, spend, and top
   models by spend.
